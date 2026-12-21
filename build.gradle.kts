@@ -24,16 +24,7 @@ application {
 }
 
 repositories {
-    mavenLocal()
     mavenCentral()
-    maven {
-        name = "TavallResourceGamePackages"
-        url = uri("https://maven.pkg.github.com/TavallStudios/tavall-hytale-resource-game")
-        credentials {
-            username = providers.environmentVariable("GITHUB_ACTOR").orNull
-            password = providers.environmentVariable("GITHUB_TOKEN").orNull
-        }
-    }
 }
 
 dependencies {
@@ -120,19 +111,6 @@ publishing {
         create<MavenPublication>("mavenJava") {
             from(components["java"])
             artifactId = "customminecraftserver"
-        }
-    }
-    repositories {
-        val token = providers.environmentVariable("GITHUB_TOKEN")
-        if (token.isPresent) {
-            maven {
-                name = "GitHubPackages"
-                url = uri("https://maven.pkg.github.com/TavallStudios/CustomMinecraftServer")
-                credentials {
-                    username = providers.environmentVariable("GITHUB_ACTOR").orNull
-                    password = token.get()
-                }
-            }
         }
     }
 }
